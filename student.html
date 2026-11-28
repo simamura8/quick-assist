@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>生徒用 | 授業の画面共有</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body class="student">
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <span class="screen-icon" aria-hidden="true"></span>
+      <span>授業の画面共有</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="intro">
+      <p class="audience">生徒用</p>
+      <h1>先生に画面を見せる</h1>
+    </div>
+
+    <section class="panel student-panel" id="join-panel" aria-label="画面共有の準備" hidden>
+      <div class="code-card">
+        <label for="student-code">先生からのコード</label>
+        <input id="student-code" class="code-display" type="text" readonly spellcheck="false" dir="ltr">
+      </div>
+
+      <a class="button primary share-button" id="share-screen" href="ms-quick-assist://">先生に画面を共有する</a>
+      <p class="action-hint">コードをコピーして、クイック アシストを開きます。</p>
+      <p class="status" id="student-status" role="status"></p>
+
+      <ol class="steps">
+        <li>ブラウザーに確認が出たら、<strong>「開く」</strong>を押します。</li>
+        <li>アプリのコード欄に <kbd>Ctrl</kbd> ＋ <kbd>V</kbd> で貼りつけ、<strong>「送信」</strong>を押します。</li>
+        <li>授業の先生だとわかったら、<strong>「許可」</strong>を押します。</li>
+      </ol>
+    </section>
+
+    <section class="panel invalid-panel" id="invalid-link" hidden>
+      <h2>コードが見つかりません</h2>
+      <p>先生に新しいリンクを送ってもらってください。</p>
+    </section>
+
+    <noscript><p class="panel">コードを表示するにはJavaScriptを有効にしてください。</p></noscript>
+
+    <details class="help" id="student-help" hidden>
+      <summary>開けない・貼りつけられないとき</summary>
+      <p>アプリが開かないときは、Windowsで <kbd>Ctrl</kbd> ＋ <kbd>Windows</kbd> ＋ <kbd>Q</kbd> を押します。</p>
+      <p>コードは上から選んで手動でコピーしたり、アプリに直接入力したりできます。</p>
+      <button type="button" class="button secondary" id="copy-code">コードだけコピー</button>
+      <p>アプリが見つからないときは、<a href="https://apps.microsoft.com/detail/9p7bp5vnwkx5">Microsoft Storeでクイック アシストを入手</a>できます。Windowsのパソコンで開いてください。</p>
+    </details>
+  </main>
+</body>
+</html>

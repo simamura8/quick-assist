@@ -1,0 +1,115 @@
+"use strict";
+
+const codeFormat = /^[A-Z0-9]{6}$/;
+
+async function copyText(value) {
+  try {
+    await navigator.clipboard.writeText(value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function selectText(field) {
+  field.focus();
+  field.select();
+}
+
+const teacherForm = document.getElementById("teacher-form");
+if (teacherForm) {
+  const codeField = document.getElementById("teacher-code");
+  const codeError = document.getElementById("code-error");
+  const makeLink = document.getElementById("make-link");
+  const result = document.getElementById("link-result");
+  const linkField = document.getElementById("student-link");
+  const status = document.getElementById("teacher-status");
+  let latestRequest = 0;
+
+  makeLink.disabled = false;
+  linkField.addEventListener("click", () => selectText(linkField));
+
+  codeField.addEventListener("input", () => {
+    latestRequest += 1;
+    codeField.removeAttribute("aria-invalid");
+    codeError.textContent = "";
+    result.hidden = true;
+    linkField.value = "";
+    status.textContent = "";
+  });
+
+  teacherForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const request = ++latestRequest;
+    const code = codeField.value.trim().replace(/[Ａ-Ｚａ-ｚ０-９]/g, (character) =>
+      String.fromCharCode(character.charCodeAt(0) - 0xfee0)
+    ).replace(/[a-z]/g, (character) => character.toUpperCase());
+
+    if (!codeFormat.test(code)) {
+      codeField.setAttribute("aria-invalid", "true");
+      codeError.textContent = "クイック アシストに表示された6文字の英数字を入力してください。";
+      codeField.focus();
+      return;
+    }
+
+    const studentUrl = new URL("./student.html", window.location.href);
+    studentUrl.hash = `code=${code}`;
+    linkField.value = studentUrl.href;
+    result.hidden = false;
+    status.textContent = "";
+
+    const copied = await copyText(studentUrl.href);
+    if (request !== latestRequest) return;
+
+    if (copied) {
+      status.textContent = "リンクをコピーしました。";
+    } else {
+      status.textContent = "リンクを選択しました。Ctrl ＋ C でコピーしてください。";
+      selectText(linkField);
+    }
+  });
+}
+
+const joinPanel = document.getElementById("join-panel");
+if (joinPanel) {
+  const codeField = document.getElementById("student-code");
+  const share = document.getElementById("share-screen");
+  const status = document.getElementById("student-status");
+  const invalid = document.getElementById("invalid-link");
+  const help = document.getElementById("student-help");
+  const copyButton = document.getElementById("copy-code");
+  let latestRequest = 0;
+
+  function showCode() {
+    latestRequest += 1;
+    const match = /^#code=([A-Za-z0-9]{6})$/.exec(window.location.hash);
+    const code = match ? match[1].toUpperCase() : "";
+    codeField.value = code;
+    joinPanel.hidden = !code;
+    help.hidden = !code;
+    invalid.hidden = Boolean(code);
+    status.textContent = "";
+  }
+
+  async function copyCode(openingApp) {
+    const request = ++latestRequest;
+    const copied = await copyText(codeField.value);
+    if (request !== latestRequest) return;
+
+    if (copied) {
+      status.textContent = "コードをコピーしました。";
+    } else if (openingApp) {
+      status.textContent = "コピーできませんでした。上のコードをアプリに入力してください。";
+    } else {
+      status.textContent = "コードを選択しました。Ctrl ＋ C でコピーしてください。";
+      selectText(codeField);
+    }
+  }
+
+  codeField.addEventListener("click", () => selectText(codeField));
+  copyButton.addEventListener("click", () => copyCode(false));
+  // Start copying during the click. Let the link open the app without awaiting the clipboard.
+  share.addEventListener("click", () => copyCode(true));
+  window.addEventListener("hashchange", showCode);
+  showCode();
+}
