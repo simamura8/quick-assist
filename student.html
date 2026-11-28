@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>生徒用 | 授業の画面共有</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=practice">
+  <script defer src="app.js?v=practice"></script>
 </head>
 <body class="student">
   <header class="masthead">
@@ -22,22 +22,48 @@
       <h1>先生に画面を見せる</h1>
     </div>
 
-    <section class="panel student-panel" id="join-panel" aria-label="画面共有の準備" hidden>
-      <div class="code-card">
-        <label for="student-code">先生からのコード</label>
-        <input id="student-code" class="code-display" type="text" readonly spellcheck="false" dir="ltr">
-      </div>
+    <div id="join-panel" hidden>
+      <section class="panel student-panel" aria-label="画面共有の準備">
+        <div class="code-card">
+          <label for="student-code">先生からのコード</label>
+          <input id="student-code" class="code-display" type="text" readonly spellcheck="false" dir="ltr">
+        </div>
 
-      <a class="button primary share-button" id="share-screen" href="ms-quick-assist://">先生に画面を共有する</a>
-      <p class="action-hint">コードをコピーして、クイック アシストを開きます。</p>
-      <p class="status" id="student-status" role="status"></p>
+        <a class="button primary share-button" id="share-screen" href="ms-quick-assist://">先生に画面を共有する</a>
+        <p class="action-hint">コードをコピーして、クイック アシストを開きます。</p>
+        <p class="status" id="student-status" role="status"></p>
 
-      <ol class="steps">
-        <li>ブラウザーに確認が出たら、<strong>「開く」</strong>を押します。</li>
-        <li>アプリのコード欄に <kbd>Ctrl</kbd> ＋ <kbd>V</kbd> で貼りつけ、<strong>「送信」</strong>を押します。</li>
-        <li>授業の先生だとわかったら、<strong>「許可」</strong>を押します。</li>
-      </ol>
-    </section>
+        <ol class="steps">
+          <li>ブラウザーに確認が出たら、<strong>「開く」</strong>を押します。</li>
+          <li>アプリのコード欄で <kbd>Ctrl</kbd> を押したまま <kbd>V</kbd> を1回押し、<strong>「送信」</strong>を押します。</li>
+          <li>授業の先生だとわかったら、<strong>「許可」</strong>を押します。</li>
+        </ol>
+        <button class="practice-jump" id="practice-jump" type="button">先にれんしゅうする <span aria-hidden="true">↓</span></button>
+      </section>
+
+      <section class="panel paste-practice" id="paste-practice" aria-labelledby="practice-title">
+        <h2 id="practice-title">はりつけの れんしゅう</h2>
+        <p id="practice-instructions">キーボードの左下にある <strong>Ctrl</strong> を押したまま、<strong>V</strong> を1回押そう。</p>
+
+        <div class="practice-keys" aria-hidden="true">
+          <div class="practice-key-step">
+            <kbd class="practice-ctrl">Ctrl</kbd>
+            <span>押したまま</span>
+          </div>
+          <span class="practice-plus">＋</span>
+          <div class="practice-key-step">
+            <kbd class="practice-v">V</kbd>
+            <span>1回押す</span>
+          </div>
+        </div>
+
+        <label for="practice-field">れんしゅう欄</label>
+        <input class="practice-field" id="practice-field" type="text" readonly placeholder="ここをクリック"
+               aria-describedby="practice-instructions">
+        <p class="practice-feedback" id="practice-feedback" role="status">ここをクリックして、れんしゅうをはじめよう。</p>
+        <button class="button secondary practice-reset" id="practice-reset" type="button" hidden>もういちど れんしゅうする</button>
+      </section>
+    </div>
 
     <section class="panel invalid-panel" id="invalid-link" hidden>
       <h2>コードが見つかりません</h2>

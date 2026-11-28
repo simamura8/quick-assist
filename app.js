@@ -113,3 +113,55 @@ if (joinPanel) {
   window.addEventListener("hashchange", showCode);
   showCode();
 }
+
+const practice = document.getElementById("paste-practice");
+if (practice) {
+  const practiceField = document.getElementById("practice-field");
+  const practiceFeedback = document.getElementById("practice-feedback");
+  const practiceReset = document.getElementById("practice-reset");
+  const startMessage = practiceFeedback.textContent;
+  const readyMessage = "まず、Ctrl キーを押してみよう。";
+
+  function showPracticeStep(step, message) {
+    practice.dataset.step = step;
+    if (practiceFeedback.textContent !== message) practiceFeedback.textContent = message;
+  }
+
+  document.getElementById("practice-jump").addEventListener("click", () => practiceField.focus());
+  practiceField.addEventListener("focus", () => {
+    if (practice.dataset.step !== "done") showPracticeStep("ready", readyMessage);
+  });
+  practiceField.addEventListener("blur", () => {
+    if (practice.dataset.step !== "done") showPracticeStep("ready", startMessage);
+  });
+
+  practiceField.addEventListener("keydown", (event) => {
+    const isV = event.code === "KeyV" || event.key.toLowerCase() === "v";
+    const isPaste = isV && event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey;
+    if (isPaste) event.preventDefault();
+    if (practice.dataset.step === "done") return;
+
+    if (event.key === "Control") {
+      showPracticeStep("ctrl", "Ctrl、押せてるよ！ そのまま V を押してみよう。");
+    } else if (isPaste) {
+      practiceField.value = "れんしゅう せいこう！";
+      practiceReset.hidden = false;
+      showPracticeStep("done", "できた！ はりつけられたよ。本番では、つぎに「送信」を押そう。");
+    } else if (isV && !event.ctrlKey) {
+      showPracticeStep("ready", "V は押せたよ。今度は Ctrl を押したまま V を押そう。");
+    }
+  });
+
+  practiceField.addEventListener("keyup", (event) => {
+    if (event.key === "Control" && !event.ctrlKey && practice.dataset.step === "ctrl") {
+      showPracticeStep("ready", "もう一度 Ctrl を押して、そのまま V を押してみよう。");
+    }
+  });
+
+  practiceReset.addEventListener("click", () => {
+    practiceField.value = "";
+    showPracticeStep("ready", readyMessage);
+    practiceField.focus();
+    practiceReset.hidden = true;
+  });
+}

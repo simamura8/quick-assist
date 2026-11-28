@@ -148,6 +148,85 @@ label { display: block; margin-bottom: 0.35rem; font-weight: 700; }
 .steps li::marker { color: var(--blue-dark); font-weight: 700; }
 .invalid-panel p { margin-top: 0.4rem; }
 
+.practice-jump {
+  min-height: 2.75rem;
+  margin-top: 0.65rem;
+  padding: 0.35rem 0.7rem;
+  color: var(--blue-dark);
+  background: transparent;
+  border: 0;
+  border-radius: 0.35rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.practice-jump:hover { background: var(--pale-blue); }
+
+.paste-practice { margin-top: 1rem; }
+.paste-practice h2 { font-size: 1.35rem; }
+.paste-practice h2 + p { margin-top: 0.3rem; }
+.practice-keys {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(0.65rem, 4vw, 1.4rem);
+  margin-block: 1rem;
+  padding: 1rem 0.5rem;
+  background: #edf2ff;
+  border-radius: 0.65rem;
+}
+.practice-key-step {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.practice-key-step kbd {
+  display: grid;
+  place-items: center;
+  min-width: 4.2rem;
+  min-height: 3.15rem;
+  padding: 0.2rem 0.65rem;
+  color: #172d70;
+  background: #fff;
+  border: 2px solid #8395b5;
+  border-bottom-width: 4px;
+  border-radius: 0.5rem;
+  font-size: 1.35rem;
+}
+.practice-plus { padding-top: 0.55rem; color: var(--blue-dark); font-weight: 700; }
+.paste-practice[data-step="ctrl"] .practice-ctrl {
+  color: #fff;
+  background: var(--blue);
+  border-color: var(--blue-dark);
+}
+.paste-practice[data-step="done"] .practice-key-step kbd {
+  color: #fff;
+  background: #1d694b;
+  border-color: #154e37;
+}
+.practice-field {
+  width: 100%;
+  min-height: 3.2rem;
+  padding: 0.55rem 0.8rem;
+  color: var(--blue-dark);
+  background: #f7f9ff;
+  border: 2px dashed #8395b5;
+  border-radius: 0.55rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  scroll-margin-block: 1rem;
+}
+.practice-field::placeholder { color: var(--muted); }
+.practice-field:focus { outline: 3px solid var(--blue); outline-offset: 3px; }
+.paste-practice .practice-feedback { margin-top: 0.75rem; font-weight: 700; }
+.paste-practice[data-step="done"] .practice-feedback { color: #17563d; }
+.practice-reset { margin-top: 0.65rem; }
+
 .help {
   margin-top: 1rem;
   padding: 0 1rem;
