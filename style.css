@@ -167,14 +167,14 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
 }
 .share-guide::backdrop { background: #12213d80; }
 .guide-figure { margin: 0; }
-.guide-figure figcaption {
+.guide-figure figcaption, .practice-reference figcaption {
   margin-bottom: 0.5rem;
   color: var(--muted);
   font-size: 0.87rem;
   font-weight: 700;
 }
 .guide-image { position: relative; }
-.guide-image img {
+.guide-image img, .practice-reference img {
   display: block;
   width: 100%;
   height: auto;
@@ -286,6 +286,7 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
 .paste-practice .practice-feedback { font-weight: 700; }
 .paste-practice .practice-feedback:not(:empty) { margin-top: 0.75rem; }
 .paste-practice[data-step="done"] .practice-feedback { color: #17563d; }
+.practice-reference { margin: 1rem 0 0; }
 
 .help {
   margin-top: 1rem;
