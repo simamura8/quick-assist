@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>いまぽんへ がめんきょうゆう</title>
-  <link rel="stylesheet" href="style.css?v=share-reading">
-  <script defer src="app.js?v=picture-guide"></script>
+  <link rel="stylesheet" href="style.css?v=share-popup">
+  <script defer src="app.js?v=share-popup"></script>
 </head>
 <body class="student">
   <header class="masthead">
@@ -30,36 +30,27 @@
                aria-label="じぶんでコピーするコード" dir="ltr" hidden>
 
         <a class="button primary share-button" id="share-screen" href="ms-quick-assist://"
-           aria-label="画面共有">
+           aria-label="画面共有" aria-haspopup="dialog" aria-controls="share-guide">
           <span aria-hidden="true">⭐</span>
           <span>画面共有（がめんきょうゆう）</span>
         </a>
         <p class="status" id="student-status" role="status"></p>
-
-        <ol class="steps">
-          <li><strong>上の青い「<ruby>画面共有<rt>がめんきょうゆう</rt></ruby>」ボタンを<ruby>押<rt>お</rt></ruby>す。</strong></li>
-          <li>
-            <strong>コードのらんに<ruby>貼<rt>は</rt></ruby>り<ruby>付<rt>つ</rt></ruby>ける。</strong>
-            <p><kbd>Ctrl</kbd> を<ruby>押<rt>お</rt></ruby>したまま、<kbd>V</kbd> を1かい<ruby>押<rt>お</rt></ruby>すと、コードが入るよ。</p>
-            <figure class="guide-figure">
-              <figcaption>
-                <span>クイック アシストの<ruby>画面<rt>がめん</rt></ruby></span>
-                <a href="quick-assist-guide.png" target="_blank" rel="noopener">大きく見る</a>
-              </figcaption>
-              <div class="guide-image">
-                <img src="quick-assist-guide.png" width="459" height="687" alt="">
-                <span class="guide-target paste-target" aria-hidden="true"></span>
-                <span class="guide-target send-target" aria-hidden="true"></span>
-                <span class="guide-callout paste-callout" aria-hidden="true">ここに <kbd>Ctrl</kbd>＋<kbd>V</kbd> ではりつけ！</span>
-                <span class="guide-callout send-callout" aria-hidden="true"><ruby>送信<rt>そうしん</rt></ruby>を<ruby>押<rt>お</rt></ruby>す</span>
-              </div>
-            </figure>
-          </li>
-          <li><strong>コードが入ったら「<ruby>送信<rt>そうしん</rt></ruby>」ボタンを<ruby>押<rt>お</rt></ruby>す。</strong></li>
-          <li><strong>いまぽんだとわかったら「<ruby>許可<rt>きょか</rt></ruby>」を<ruby>押<rt>お</rt></ruby>す。</strong></li>
-        </ol>
-        <button class="practice-jump" id="practice-jump" type="button">先にれんしゅうする <span aria-hidden="true">↓</span></button>
       </section>
+
+      <dialog class="share-guide" id="share-guide" aria-labelledby="share-guide-title">
+        <figure class="guide-figure">
+          <figcaption>クイック アシストの<ruby>画面<rt>がめん</rt></ruby>（れい）</figcaption>
+          <div class="guide-image">
+            <img src="quick-assist-popup.png" width="356" height="273" alt="">
+            <span class="guide-target" aria-hidden="true"></span>
+            <h2 class="guide-callout" id="share-guide-title">CTRL+Vでコードを<wbr>ここにはりつけよう！</h2>
+          </div>
+        </figure>
+        <p class="status" id="share-guide-status" role="status"></p>
+        <form class="share-guide-actions" method="dialog">
+          <button class="button secondary" type="submit" autofocus>とじる</button>
+        </form>
+      </dialog>
 
       <section class="panel paste-practice" id="paste-practice" aria-labelledby="practice-title">
         <h2 id="practice-title">はりつけの れんしゅう</h2>

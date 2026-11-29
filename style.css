@@ -154,35 +154,26 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
   padding-inline: 0.5rem;
   font-size: clamp(0.875rem, 4.3vw, 1.22rem);
 }
-.steps {
-  margin: 1.1rem 0 0;
-  padding: 1rem 0 0 1.5rem;
-  border-top: 1px solid var(--line);
-  text-align: left;
-}
-.steps li + li { margin-top: 0.95rem; }
-.steps li::marker { color: var(--blue-dark); font-weight: 700; }
-.steps li > p { margin-top: 0.2rem; }
-.guide-figure {
-  max-width: 459px;
-  margin: 0.75rem 0 0;
+.share-guide {
+  width: min(100% - 1.5rem, 24.5rem);
+  max-height: calc(100% - 1.5rem);
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: inherit;
+  background: #fff;
+  box-shadow: 0 16px 50px #13254940;
   --paste-mark: #ffe38b;
-  --send-mark: #bdebff;
 }
+.share-guide::backdrop { background: #12213d80; }
+.guide-figure { margin: 0; }
 .guide-figure figcaption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.15rem 0.75rem;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.5rem;
   color: var(--muted);
   font-size: 0.87rem;
   font-weight: 700;
 }
-.guide-image {
-  position: relative;
-}
+.guide-image { position: relative; }
 .guide-image img {
   display: block;
   width: 100%;
@@ -191,64 +182,45 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
 }
 .guide-target {
   position: absolute;
-  left: 27.8%;
-  border: 2px solid var(--guide-mark);
+  top: 65.5%;
+  left: 20%;
+  width: 56.6%;
+  height: 11%;
+  border: 2px solid var(--paste-mark);
   border-radius: 0.28rem;
 }
-.paste-target, .paste-callout { --guide-mark: var(--paste-mark); }
-.send-target, .send-callout { --guide-mark: var(--send-mark); }
-.paste-target { top: 37.7%; width: 44.3%; height: 4.3%; }
-.send-target { top: 43.9%; width: 26.8%; height: 5.3%; }
 .guide-callout {
   position: absolute;
-  padding: 0.2rem 0.4rem;
+  right: 7%;
+  bottom: calc(34.5% + 16px);
+  left: 7%;
+  padding: 0.3rem 0.4rem;
   border-radius: 0.4rem;
   color: #19243b;
-  background: var(--guide-mark);
-  font-size: clamp(0.68rem, 2.8vw, 1rem);
+  background: var(--paste-mark);
+  font-size: clamp(0.75rem, 3.75vw, 1rem);
   font-weight: 750;
   line-height: 1.35;
-  white-space: nowrap;
+  text-align: center;
 }
 .guide-callout::after {
   position: absolute;
-  content: "";
-  background: var(--guide-mark);
-}
-.paste-callout { left: 25%; bottom: calc(62.3% + 17px); }
-.paste-callout kbd { padding: 0 0.15em; }
-.paste-callout::after {
   top: 100%;
-  left: 16%;
-  width: 14px;
-  height: 20px;
+  left: 50%;
+  content: "";
+  width: 17px;
+  height: 19px;
+  translate: -50% 0;
+  background: var(--paste-mark);
   clip-path: polygon(36% 0, 64% 0, 64% 55%, 100% 55%, 50% 100%, 0 55%, 36% 55%);
 }
-.send-callout { top: 46.55%; left: calc(54.6% + 11px); translate: 0 -50%; }
-.send-callout::after {
-  top: 50%;
-  right: 100%;
-  width: 13px;
-  height: 13px;
-  translate: 0 -50%;
-  clip-path: polygon(100% 35%, 44% 35%, 44% 0, 0 50%, 44% 100%, 44% 65%, 100% 65%);
+.share-guide .status { color: var(--blue-dark); font-weight: 650; }
+.share-guide-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.75rem;
 }
 .invalid-panel p { margin-top: 0.4rem; }
-
-.practice-jump {
-  min-height: 2.75rem;
-  margin-top: 0.65rem;
-  padding: 0.35rem 0.7rem;
-  color: var(--blue-dark);
-  background: transparent;
-  border: 0;
-  border-radius: 0.35rem;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-.practice-jump:hover { background: var(--pale-blue); }
 
 .paste-practice { margin-top: 1rem; }
 .paste-practice h2 { font-size: 1.35rem; }

@@ -78,6 +78,8 @@ if (joinPanel) {
   const copyHint = document.getElementById("code-copy-hint");
   const defaultCopyHint = copyHint?.textContent;
   const share = document.getElementById("share-screen");
+  const shareGuide = document.getElementById("share-guide");
+  const shareGuideStatus = document.getElementById("share-guide-status");
   const status = document.getElementById("student-status");
   const invalid = document.getElementById("invalid-link");
   const help = document.getElementById("student-help");
@@ -86,6 +88,7 @@ if (joinPanel) {
 
   function showCode() {
     latestRequest += 1;
+    if (shareGuide?.open) shareGuide.close();
     const match = /^#code=([A-Za-z0-9]{6})$/.exec(window.location.hash);
     const code = match ? match[1].toUpperCase() : "";
     codeField.value = code;
@@ -119,13 +122,25 @@ if (joinPanel) {
       codeField.hidden = false;
       selectText(codeField);
     }
+
+    if (openingApp && shareGuideStatus) {
+      shareGuideStatus.textContent = copied
+        ? "コードをコピーしたよ。"
+        : `コピーできなかったよ。アプリに ${codeField.value} を入れてね。`;
+    }
   }
 
   codeField.addEventListener("click", () => selectText(codeField));
   codeCard?.addEventListener("click", () => copyCode(false));
   copyButton.addEventListener("click", () => copyCode(false));
   // Start copying during the click. Let the link open the app without awaiting the clipboard.
-  share.addEventListener("click", () => copyCode(true));
+  share.addEventListener("click", () => {
+    copyCode(true);
+    if (shareGuide && !shareGuide.open) {
+      shareGuideStatus.textContent = "";
+      shareGuide.showModal();
+    }
+  });
   window.addEventListener("hashchange", showCode);
   showCode();
 }
@@ -142,7 +157,7 @@ if (practice) {
     if (practiceFeedback.textContent !== message) practiceFeedback.textContent = message;
   }
 
-  document.getElementById("practice-jump").addEventListener("click", () => practiceField.focus());
+  document.getElementById("practice-jump")?.addEventListener("click", () => practiceField.focus());
   practiceField.addEventListener("focus", () => {
     if (practice.dataset.step !== "done") showPracticeStep("ready", readyMessage);
   });
