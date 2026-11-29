@@ -4,29 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>子どものページ | じゅぎょうの がめんきょうゆう</title>
-  <link rel="stylesheet" href="style.css?v=arrow-guide">
+  <title>いまぽんへ がめんきょうゆう</title>
+  <link rel="stylesheet" href="style.css?v=imapon">
   <script defer src="app.js?v=picture-guide"></script>
 </head>
 <body class="student">
   <header class="masthead">
     <div class="container masthead-inner">
       <span class="screen-icon" aria-hidden="true"></span>
-      <span><ruby>授業<rt>じゅぎょう</rt></ruby>の<ruby>画面<rt>がめん</rt></ruby><ruby>共有<rt>きょうゆう</rt></ruby></span>
+      <h1 class="masthead-title">いまぽんへ<ruby>画面共有<rt>がめんきょうゆう</rt></ruby></h1>
+      <span class="masthead-audience">子どものページ</span>
     </div>
   </header>
 
   <main class="container">
-    <div class="intro">
-      <p class="audience">子どものページ</p>
-      <h1>先生に<ruby>画面<rt>がめん</rt></ruby>を見せる</h1>
-    </div>
-
     <div id="join-panel" hidden>
       <section class="panel student-panel" aria-label="がめんを見せる じゅんび">
         <button class="code-card" id="code-card-copy" type="button"
-                aria-label="先生からのコードをコピー" aria-describedby="student-code-display">
-          <span class="code-card-label">先生からのコード</span>
+                aria-label="いまぽんからのコードをコピー" aria-describedby="student-code-display">
+          <span class="code-card-label">いまぽんからのコード</span>
           <span class="code-display" id="student-code-display" dir="ltr"></span>
           <span class="code-copy-hint" id="code-copy-hint">クリックでコピー</span>
         </button>
@@ -34,15 +30,14 @@
                aria-label="じぶんでコピーするコード" dir="ltr" hidden>
 
         <a class="button primary share-button" id="share-screen" href="ms-quick-assist://"
-           aria-label="せんせいに がめんを きょうゆうする">
+           aria-label="画面共有">
           <span aria-hidden="true">⭐</span>
-          <ruby>先生に画面を共有する<rt>せんせいに がめんを きょうゆうする</rt></ruby>
+          <ruby>画面共有<rt>がめんきょうゆう</rt></ruby>
         </a>
-        <p class="action-hint">コードをコピーして、クイック アシストを<ruby>開<rt>ひら</rt></ruby>くよ。</p>
         <p class="status" id="student-status" role="status"></p>
 
         <ol class="steps">
-          <li><strong>上の青い「先生に<ruby>画面<rt>がめん</rt></ruby>を<ruby>共有<rt>きょうゆう</rt></ruby>する」ボタンを<ruby>押<rt>お</rt></ruby>す。</strong></li>
+          <li><strong>上の青い「<ruby>画面共有<rt>がめんきょうゆう</rt></ruby>」ボタンを<ruby>押<rt>お</rt></ruby>す。</strong></li>
           <li>
             <strong>コードのらんに<ruby>貼<rt>は</rt></ruby>り<ruby>付<rt>つ</rt></ruby>ける。</strong>
             <p><kbd>Ctrl</kbd> を<ruby>押<rt>お</rt></ruby>したまま、<kbd>V</kbd> を1かい<ruby>押<rt>お</rt></ruby>すと、コードが入るよ。</p>
@@ -61,7 +56,7 @@
             </figure>
           </li>
           <li><strong>コードが入ったら「<ruby>送信<rt>そうしん</rt></ruby>」ボタンを<ruby>押<rt>お</rt></ruby>す。</strong></li>
-          <li><strong><ruby>授業<rt>じゅぎょう</rt></ruby>の先生だとわかったら「<ruby>許可<rt>きょか</rt></ruby>」を<ruby>押<rt>お</rt></ruby>す。</strong></li>
+          <li><strong>いまぽんだとわかったら「<ruby>許可<rt>きょか</rt></ruby>」を<ruby>押<rt>お</rt></ruby>す。</strong></li>
         </ol>
         <button class="practice-jump" id="practice-jump" type="button">先にれんしゅうする <span aria-hidden="true">↓</span></button>
       </section>
@@ -91,7 +86,7 @@
 
     <section class="panel invalid-panel" id="invalid-link" hidden>
       <h2>コードが見つかりません</h2>
-      <p>先生に、もう一どリンクをもらってね。</p>
+      <p>いまぽんに、もう一どリンクをもらってね。</p>
     </section>
 
     <noscript><p class="panel">コードを出すには JavaScript をオンにしてね。</p></noscript>
