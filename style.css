@@ -117,14 +117,21 @@ label { display: block; margin-bottom: 0.35rem; font-weight: 700; }
 
 .student-panel { text-align: center; }
 .code-card {
+  width: 100%;
   padding: 0.85rem 0.5rem 0.9rem;
   margin-bottom: 1rem;
+  border: 1px solid transparent;
   border-radius: 0.65rem;
   color: var(--blue-dark);
   background: var(--pale-blue);
 }
-.code-card label { margin: 0; }
+button.code-card { cursor: pointer; }
+button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
+.code-card-label, .code-copy-hint { font-weight: 700; }
+.code-copy-hint { font-size: 0.9rem; }
+.code-fallback { margin-bottom: 1rem; text-align: center; }
 .code-display {
+  display: block;
   width: 100%;
   min-height: 3rem;
   padding: 0;
@@ -209,6 +216,7 @@ label { display: block; margin-bottom: 0.35rem; font-weight: 700; }
   border-color: #154e37;
 }
 .practice-field {
+  display: block;
   width: 100%;
   min-height: 3.2rem;
   padding: 0.55rem 0.8rem;
@@ -216,16 +224,16 @@ label { display: block; margin-bottom: 0.35rem; font-weight: 700; }
   background: #f7f9ff;
   border: 2px dashed #8395b5;
   border-radius: 0.55rem;
+  font: inherit;
   font-size: 1.1rem;
   font-weight: 700;
-  cursor: pointer;
+  resize: vertical;
   scroll-margin-block: 1rem;
 }
 .practice-field::placeholder { color: var(--muted); }
 .practice-field:focus { outline: 3px solid var(--blue); outline-offset: 3px; }
 .paste-practice .practice-feedback { margin-top: 0.75rem; font-weight: 700; }
 .paste-practice[data-step="done"] .practice-feedback { color: #17563d; }
-.practice-reset { margin-top: 0.65rem; }
 
 .help {
   margin-top: 1rem;

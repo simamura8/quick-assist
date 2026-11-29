@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>生徒用 | 授業の画面共有</title>
-  <link rel="stylesheet" href="style.css?v=practice">
-  <script defer src="app.js?v=practice"></script>
+  <link rel="stylesheet" href="style.css?v=real-paste">
+  <script defer src="app.js?v=real-paste"></script>
 </head>
 <body class="student">
   <header class="masthead">
@@ -24,10 +24,14 @@
 
     <div id="join-panel" hidden>
       <section class="panel student-panel" aria-label="画面共有の準備">
-        <div class="code-card">
-          <label for="student-code">先生からのコード</label>
-          <input id="student-code" class="code-display" type="text" readonly spellcheck="false" dir="ltr">
-        </div>
+        <button class="code-card" id="code-card-copy" type="button"
+                aria-label="先生からのコードをコピー" aria-describedby="student-code-display">
+          <span class="code-card-label">先生からのコード</span>
+          <span class="code-display" id="student-code-display" dir="ltr"></span>
+          <span class="code-copy-hint" id="code-copy-hint">クリックでコピー</span>
+        </button>
+        <input id="student-code" class="link-field code-fallback" type="text" readonly spellcheck="false"
+               aria-label="手動でコピーするコード" dir="ltr" hidden>
 
         <a class="button primary share-button" id="share-screen" href="ms-quick-assist://">先生に画面を共有する</a>
         <p class="action-hint">コードをコピーして、クイック アシストを開きます。</p>
@@ -43,7 +47,7 @@
 
       <section class="panel paste-practice" id="paste-practice" aria-labelledby="practice-title">
         <h2 id="practice-title">はりつけの れんしゅう</h2>
-        <p id="practice-instructions">キーボードの左下にある <strong>Ctrl</strong> を押したまま、<strong>V</strong> を1回押そう。</p>
+        <p id="practice-instructions">上のコードをクリックしてコピーしよう。つぎに、下のれんしゅう欄をクリックして <strong>Ctrl</strong> を押したまま <strong>V</strong> を押そう。</p>
 
         <div class="practice-keys" aria-hidden="true">
           <div class="practice-key-step">
@@ -58,10 +62,9 @@
         </div>
 
         <label for="practice-field">れんしゅう欄</label>
-        <input class="practice-field" id="practice-field" type="text" readonly placeholder="ここをクリック"
-               aria-describedby="practice-instructions">
+        <textarea class="practice-field" id="practice-field" rows="2" autocomplete="off" spellcheck="false"
+                  placeholder="ここに はりつけてみよう" aria-describedby="practice-instructions"></textarea>
         <p class="practice-feedback" id="practice-feedback" role="status">ここをクリックして、れんしゅうをはじめよう。</p>
-        <button class="button secondary practice-reset" id="practice-reset" type="button" hidden>もういちど れんしゅうする</button>
       </section>
     </div>
 
@@ -75,7 +78,7 @@
     <details class="help" id="student-help" hidden>
       <summary>開けない・貼りつけられないとき</summary>
       <p>アプリが開かないときは、Windowsで <kbd>Ctrl</kbd> ＋ <kbd>Windows</kbd> ＋ <kbd>Q</kbd> を押します。</p>
-      <p>コードは上から選んで手動でコピーしたり、アプリに直接入力したりできます。</p>
+      <p>コピーできないときは、画面に出ているコードをアプリに直接入力できます。</p>
       <button type="button" class="button secondary" id="copy-code">コードだけコピー</button>
       <p>アプリが見つからないときは、<a href="https://apps.microsoft.com/detail/9p7bp5vnwkx5">Microsoft Storeでクイック アシストを入手</a>できます。Windowsのパソコンで開いてください。</p>
     </details>

@@ -73,6 +73,10 @@ if (teacherForm) {
 const joinPanel = document.getElementById("join-panel");
 if (joinPanel) {
   const codeField = document.getElementById("student-code");
+  const codeDisplay = document.getElementById("student-code-display");
+  const codeCard = document.getElementById("code-card-copy");
+  const copyHint = document.getElementById("code-copy-hint");
+  const defaultCopyHint = copyHint?.textContent;
   const share = document.getElementById("share-screen");
   const status = document.getElementById("student-status");
   const invalid = document.getElementById("invalid-link");
@@ -85,6 +89,11 @@ if (joinPanel) {
     const match = /^#code=([A-Za-z0-9]{6})$/.exec(window.location.hash);
     const code = match ? match[1].toUpperCase() : "";
     codeField.value = code;
+    if (codeDisplay) {
+      codeDisplay.textContent = code;
+      codeField.hidden = true;
+      copyHint.textContent = defaultCopyHint;
+    }
     joinPanel.hidden = !code;
     help.hidden = !code;
     invalid.hidden = Boolean(code);
@@ -98,15 +107,22 @@ if (joinPanel) {
 
     if (copied) {
       status.textContent = "コードをコピーしました。";
+      if (copyHint) {
+        copyHint.textContent = "コピーしたよ！";
+        codeField.hidden = true;
+      }
     } else if (openingApp) {
       status.textContent = "コピーできませんでした。上のコードをアプリに入力してください。";
     } else {
       status.textContent = "コードを選択しました。Ctrl ＋ C でコピーしてください。";
+      if (copyHint) copyHint.textContent = defaultCopyHint;
+      codeField.hidden = false;
       selectText(codeField);
     }
   }
 
   codeField.addEventListener("click", () => selectText(codeField));
+  codeCard?.addEventListener("click", () => copyCode(false));
   copyButton.addEventListener("click", () => copyCode(false));
   // Start copying during the click. Let the link open the app without awaiting the clipboard.
   share.addEventListener("click", () => copyCode(true));
@@ -118,9 +134,8 @@ const practice = document.getElementById("paste-practice");
 if (practice) {
   const practiceField = document.getElementById("practice-field");
   const practiceFeedback = document.getElementById("practice-feedback");
-  const practiceReset = document.getElementById("practice-reset");
   const startMessage = practiceFeedback.textContent;
-  const readyMessage = "まず、Ctrl キーを押してみよう。";
+  const readyMessage = "キーボードの左下にある Ctrl キーを押してみよう。";
 
   function showPracticeStep(step, message) {
     practice.dataset.step = step;
@@ -137,17 +152,9 @@ if (practice) {
 
   practiceField.addEventListener("keydown", (event) => {
     const isV = event.code === "KeyV" || event.key.toLowerCase() === "v";
-    const isPaste = isV && event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey;
-    if (isPaste) event.preventDefault();
-    if (practice.dataset.step === "done") return;
-
     if (event.key === "Control") {
       showPracticeStep("ctrl", "Ctrl、押せてるよ！ そのまま V を押してみよう。");
-    } else if (isPaste) {
-      practiceField.value = "れんしゅう せいこう！";
-      practiceReset.hidden = false;
-      showPracticeStep("done", "できた！ はりつけられたよ。本番では、つぎに「送信」を押そう。");
-    } else if (isV && !event.ctrlKey) {
+    } else if (isV && !event.ctrlKey && !event.metaKey && !event.altKey) {
       showPracticeStep("ready", "V は押せたよ。今度は Ctrl を押したまま V を押そう。");
     }
   });
@@ -158,10 +165,14 @@ if (practice) {
     }
   });
 
-  practiceReset.addEventListener("click", () => {
+  practiceField.addEventListener("input", (event) => {
+    if (event.inputType === "insertFromPaste") {
+      showPracticeStep("done", "バッチリ！ れんしゅう成功！ 何回でもはりつけられるよ。");
+    }
+  });
+
+  window.addEventListener("hashchange", () => {
     practiceField.value = "";
-    showPracticeStep("ready", readyMessage);
-    practiceField.focus();
-    practiceReset.hidden = true;
+    showPracticeStep("ready", startMessage);
   });
 }
