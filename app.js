@@ -143,6 +143,14 @@ if (joinPanel) {
       shareGuide.showModal();
     }
   });
+  shareGuide?.addEventListener("click", (event) => {
+    if (event.target !== shareGuide) return;
+    const bounds = shareGuide.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) {
+      shareGuide.close();
+    }
+  });
   window.addEventListener("hashchange", showCode);
   showCode();
 }

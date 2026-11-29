@@ -155,7 +155,7 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
   font-size: clamp(0.875rem, 4.3vw, 1.22rem);
 }
 .share-guide {
-  width: min(100% - 1.5rem, 24.5rem);
+  width: min(100% - 1.5rem, 54rem);
   max-height: calc(100% - 1.5rem);
   padding: 1rem;
   border: 1px solid var(--line);
@@ -164,8 +164,38 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
   background: #fff;
   box-shadow: 0 16px 50px #13254940;
   --paste-mark: #ffe38b;
+  --allow-mark: #bdebff;
 }
+.share-guide[open] { display: flex; flex-direction: column; }
 .share-guide::backdrop { background: #12213d80; }
+.share-guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.25rem 0.25rem 0.8rem 0;
+}
+.share-guide-header h2 { font-size: 1.2rem; }
+.guide-close {
+  display: grid;
+  place-items: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  color: var(--blue-dark);
+  background: var(--pale-blue);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.guide-close:hover { background: #e1e9ff; }
+.share-guide-body { min-height: 0; overflow-y: auto; }
+.guide-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 42rem) {
+  .guide-steps { grid-template-columns: 1fr; }
+}
 .guide-figure { margin: 0; }
 .guide-figure figcaption {
   margin-bottom: 0.5rem;
@@ -182,18 +212,14 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
 }
 .guide-target {
   position: absolute;
-  top: 65.5%;
-  left: 20%;
-  width: 56.6%;
-  height: 11%;
   border: 2px solid var(--paste-mark);
   border-radius: 0.28rem;
 }
+.paste-target { top: 65.5%; left: 20%; width: 56.6%; height: 11%; }
+.consent-check-target { top: 60.2%; left: 15.3%; width: 4.2%; height: 4.8%; }
+.consent-allow-target { top: 76.8%; left: 34.2%; width: 31.2%; height: 9.2%; border-color: var(--allow-mark); }
 .guide-callout {
   position: absolute;
-  right: 7%;
-  bottom: calc(34.5% + 16px);
-  left: 7%;
   padding: 0.3rem 0.4rem;
   border-radius: 0.4rem;
   color: #19243b;
@@ -205,21 +231,32 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
 }
 .guide-callout::after {
   position: absolute;
+  content: "";
+  background: var(--paste-mark);
+}
+.paste-callout { right: 7%; bottom: calc(34.5% + 16px); left: 7%; }
+.consent-check-callout { left: 17.4%; bottom: calc(39.8% + 13px); translate: -25% 0; }
+.paste-callout::after, .consent-check-callout::after {
   top: 100%;
   left: 50%;
-  content: "";
   width: 17px;
   height: 19px;
   translate: -50% 0;
-  background: var(--paste-mark);
   clip-path: polygon(36% 0, 64% 0, 64% 55%, 100% 55%, 50% 100%, 0 55%, 36% 55%);
 }
-.share-guide .status { color: var(--blue-dark); font-weight: 650; }
-.share-guide-actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 0.75rem;
+.consent-check-callout::after { left: 25%; height: 16px; }
+.consent-allow-callout { top: 81.4%; left: calc(65.4% + 9px); translate: 0 -50%; background: var(--allow-mark); }
+.consent-allow-callout::after {
+  top: 50%;
+  right: 100%;
+  width: 12px;
+  height: 13px;
+  translate: 0 -50%;
+  background: var(--allow-mark);
+  clip-path: polygon(100% 35%, 45% 35%, 45% 0, 0 50%, 45% 100%, 45% 65%, 100% 65%);
 }
+.share-guide .status { color: var(--blue-dark); font-weight: 650; }
+.guide-consent-note { margin-top: 0.6rem; }
 .invalid-panel p { margin-top: 0.4rem; }
 
 .paste-practice { margin-top: 1rem; }

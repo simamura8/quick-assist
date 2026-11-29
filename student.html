@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>いまぽんへ がめんきょうゆう</title>
-  <link rel="stylesheet" href="style.css?v=practice-keyboard">
-  <script defer src="app.js?v=copy-hint-timer"></script>
+  <link rel="stylesheet" href="style.css?v=permission-guide">
+  <script defer src="app.js?v=permission-guide"></script>
 </head>
 <body class="student">
   <header class="masthead">
@@ -38,18 +38,36 @@
       </section>
 
       <dialog class="share-guide" id="share-guide" aria-labelledby="share-guide-title">
-        <figure class="guide-figure">
-          <figcaption>クイック アシストの<ruby>画面<rt>がめん</rt></ruby>（れい）</figcaption>
-          <div class="guide-image">
-            <img src="quick-assist-popup.png" width="356" height="273" alt="">
-            <span class="guide-target" aria-hidden="true"></span>
-            <h2 class="guide-callout" id="share-guide-title">CTRL+Vでコードを<wbr>ここにはりつけよう！</h2>
+        <header class="share-guide-header">
+          <h2 id="share-guide-title"><ruby>画面共有<rt>がめんきょうゆう</rt></ruby>の やりかた</h2>
+          <form method="dialog">
+            <button class="guide-close" type="submit" aria-label="とじる" autofocus>×</button>
+          </form>
+        </header>
+        <div class="share-guide-body">
+          <div class="guide-steps">
+            <figure class="guide-figure">
+              <figcaption>1. コードを はりつける</figcaption>
+              <div class="guide-image">
+                <img src="quick-assist-popup.png" width="356" height="273" alt="">
+                <span class="guide-target paste-target" aria-hidden="true"></span>
+                <p class="guide-callout paste-callout">CTRL+Vでコードを<wbr>ここにはりつけよう！</p>
+              </div>
+              <p class="status" id="share-guide-status" role="status"></p>
+            </figure>
+            <figure class="guide-figure">
+              <figcaption>2. <ruby>画面<rt>がめん</rt></ruby>を 見せる</figcaption>
+              <div class="guide-image">
+                <img src="quick-assist-permission.png" width="459" height="393" alt="">
+                <span class="guide-target consent-check-target" aria-hidden="true"></span>
+                <span class="guide-target consent-allow-target" aria-hidden="true"></span>
+                <span class="guide-callout consent-check-callout" aria-hidden="true">ここをチェック</span>
+                <span class="guide-callout consent-allow-callout" aria-hidden="true">青を<ruby>押<rt>お</rt></ruby>す</span>
+              </div>
+              <p class="guide-consent-note">いまぽんに<ruby>画面<rt>がめん</rt></ruby>を見せていいときだけ、チェックを入れて、青い「<ruby>許可<rt>きょか</rt></ruby>」を<ruby>押<rt>お</rt></ruby>してね。</p>
+            </figure>
           </div>
-        </figure>
-        <p class="status" id="share-guide-status" role="status"></p>
-        <form class="share-guide-actions" method="dialog">
-          <button class="button secondary" type="submit" autofocus>とじる</button>
-        </form>
+        </div>
       </dialog>
 
       <section class="panel paste-practice" id="paste-practice" aria-labelledby="practice-title">
