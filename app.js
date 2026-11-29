@@ -141,6 +141,7 @@ if (joinPanel) {
     if (shareGuide && !shareGuide.open) {
       shareGuideStatus.textContent = "";
       shareGuide.showModal();
+      shareGuide.querySelector(".share-guide-body")?.scrollTo(0, 0);
     }
   });
   shareGuide?.addEventListener("click", (event) => {

@@ -155,7 +155,7 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
   font-size: clamp(0.875rem, 4.3vw, 1.22rem);
 }
 .share-guide {
-  width: min(100% - 1.5rem, 54rem);
+  width: min(100% - 1.5rem, 35rem);
   max-height: calc(100% - 1.5rem);
   padding: 1rem;
   border: 1px solid var(--line);
@@ -170,12 +170,9 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
 .share-guide::backdrop { background: #12213d80; }
 .share-guide-header {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.25rem 0.25rem 0.8rem 0;
+  justify-content: flex-end;
+  padding: 0.25rem 0.25rem 0.35rem 0;
 }
-.share-guide-header h2 { font-size: 1.2rem; }
 .guide-close {
   display: grid;
   place-items: center;
@@ -192,17 +189,21 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
 }
 .guide-close:hover { background: #e1e9ff; }
 .share-guide-body { min-height: 0; overflow-y: auto; }
-.guide-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-@media (max-width: 42rem) {
-  .guide-steps { grid-template-columns: 1fr; }
-}
+.guide-steps { display: grid; gap: 0.6rem; }
 .guide-figure { margin: 0; }
 .guide-figure figcaption {
-  margin-bottom: 0.5rem;
-  color: var(--muted);
-  font-size: 0.87rem;
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  margin: 0 auto 0.65rem;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--blue);
+  font-size: 1.2rem;
   font-weight: 700;
 }
+.guide-down { justify-self: center; color: var(--blue); font-size: 2.1rem; font-weight: 750; line-height: 1; }
 .guide-image { position: relative; }
 .guide-image img, .practice-reference img {
   display: block;
@@ -215,7 +216,9 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
   border: 2px solid var(--paste-mark);
   border-radius: 0.28rem;
 }
+.launch-target { top: 72.6%; left: 48.4%; width: 28.8%; height: 17.6%; }
 .paste-target { top: 65.5%; left: 20%; width: 56.6%; height: 11%; }
+.send-target { top: 81.5%; left: 20%; width: 34.4%; height: 13.4%; border-color: var(--allow-mark); }
 .consent-check-target { top: 60.2%; left: 15.3%; width: 4.2%; height: 4.8%; }
 .consent-allow-target { top: 76.8%; left: 34.2%; width: 31.2%; height: 9.2%; border-color: var(--allow-mark); }
 .guide-callout {
@@ -234,6 +237,16 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
   content: "";
   background: var(--paste-mark);
 }
+.launch-callout { top: 81.4%; right: calc(51.6% + 9px); left: 4%; translate: 0 -50%; }
+.launch-callout span { white-space: nowrap; }
+.launch-callout::after {
+  top: 50%;
+  left: 100%;
+  width: 12px;
+  height: 13px;
+  translate: 0 -50%;
+  clip-path: polygon(0 35%, 55% 35%, 55% 0, 100% 50%, 55% 100%, 55% 65%, 0 65%);
+}
 .paste-callout { right: 7%; bottom: calc(34.5% + 16px); left: 7%; }
 .consent-check-callout { left: 17.4%; bottom: calc(39.8% + 13px); translate: -25% 0; }
 .paste-callout::after, .consent-check-callout::after {
@@ -245,8 +258,10 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
   clip-path: polygon(36% 0, 64% 0, 64% 55%, 100% 55%, 50% 100%, 0 55%, 36% 55%);
 }
 .consent-check-callout::after { left: 25%; height: 16px; }
-.consent-allow-callout { top: 81.4%; left: calc(65.4% + 9px); translate: 0 -50%; background: var(--allow-mark); }
-.consent-allow-callout::after {
+.send-callout, .consent-allow-callout { translate: 0 -50%; background: var(--allow-mark); }
+.send-callout { top: 88.2%; left: calc(54.4% + 9px); right: 3%; }
+.consent-allow-callout { top: 81.4%; left: calc(65.4% + 9px); }
+.send-callout::after, .consent-allow-callout::after {
   top: 50%;
   right: 100%;
   width: 12px;

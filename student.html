@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>いまぽんへ がめんきょうゆう</title>
-  <link rel="stylesheet" href="style.css?v=permission-guide">
-  <script defer src="app.js?v=permission-guide"></script>
+  <link rel="stylesheet" href="style.css?v=three-step-guide">
+  <script defer src="app.js?v=three-step-guide"></script>
 </head>
 <body class="student">
   <header class="masthead">
@@ -37,9 +37,8 @@
         <p class="status" id="student-status" role="status"></p>
       </section>
 
-      <dialog class="share-guide" id="share-guide" aria-labelledby="share-guide-title">
+      <dialog class="share-guide" id="share-guide" aria-label="クイック アシストのあんない">
         <header class="share-guide-header">
-          <h2 id="share-guide-title"><ruby>画面共有<rt>がめんきょうゆう</rt></ruby>の やりかた</h2>
           <form method="dialog">
             <button class="guide-close" type="submit" aria-label="とじる" autofocus>×</button>
           </form>
@@ -47,16 +46,29 @@
         <div class="share-guide-body">
           <div class="guide-steps">
             <figure class="guide-figure">
-              <figcaption>1. コードを はりつける</figcaption>
+              <figcaption>1</figcaption>
+              <div class="guide-image">
+                <img src="quick-assist-open.png" width="528" height="240"
+                     alt="ブラウザーの確認が出たら、クイック アシストを開くボタンをクリックする">
+                <span class="guide-target launch-target" aria-hidden="true"></span>
+                <span class="guide-callout launch-callout" aria-hidden="true">出たら、<wbr><span>ここをクリック</span></span>
+              </div>
+            </figure>
+            <span class="guide-down" aria-hidden="true">↓</span>
+            <figure class="guide-figure">
+              <figcaption>2</figcaption>
               <div class="guide-image">
                 <img src="quick-assist-popup.png" width="356" height="273" alt="">
                 <span class="guide-target paste-target" aria-hidden="true"></span>
+                <span class="guide-target send-target" aria-hidden="true"></span>
                 <p class="guide-callout paste-callout">CTRL+Vでコードを<wbr>ここにはりつけよう！</p>
+                <p class="guide-callout send-callout"><ruby>送信<rt>そうしん</rt></ruby>をクリック</p>
               </div>
               <p class="status" id="share-guide-status" role="status"></p>
             </figure>
+            <span class="guide-down" aria-hidden="true">↓</span>
             <figure class="guide-figure">
-              <figcaption>2. <ruby>画面<rt>がめん</rt></ruby>を 見せる</figcaption>
+              <figcaption>3</figcaption>
               <div class="guide-image">
                 <img src="quick-assist-permission.png" width="459" height="393" alt="">
                 <span class="guide-target consent-check-target" aria-hidden="true"></span>
