@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>いまぽんへ がめんきょうゆう</title>
-  <link rel="stylesheet" href="style.css?v=share-popup">
-  <script defer src="app.js?v=share-popup"></script>
+  <link rel="stylesheet" href="style.css?v=simple-student">
+  <script defer src="app.js?v=simple-student"></script>
 </head>
 <body class="student">
   <header class="masthead">
@@ -54,7 +54,6 @@
 
       <section class="panel paste-practice" id="paste-practice" aria-labelledby="practice-title">
         <h2 id="practice-title">はりつけの れんしゅう</h2>
-        <p id="practice-instructions">上のコードをクリックしてコピーしよう。つぎに、下のれんしゅうらんをクリック。<strong>Ctrl</strong> を<ruby>押<rt>お</rt></ruby>したまま <strong>V</strong> を<ruby>押<rt>お</rt></ruby>そう。</p>
 
         <div class="practice-keys" aria-hidden="true">
           <div class="practice-key-step">
@@ -68,10 +67,9 @@
           </div>
         </div>
 
-        <label for="practice-field">れんしゅうらん</label>
         <textarea class="practice-field" id="practice-field" rows="2" autocomplete="off" spellcheck="false"
-                  placeholder="ここに はりつけてみよう" aria-describedby="practice-instructions"></textarea>
-        <p class="practice-feedback" id="practice-feedback" role="status">ここをクリックして、れんしゅうをはじめよう。</p>
+                  placeholder="ここに はりつけてみよう" aria-labelledby="practice-title"></textarea>
+        <p class="practice-feedback" id="practice-feedback" role="status"></p>
       </section>
     </div>
 
@@ -82,14 +80,6 @@
 
     <noscript><p class="panel">コードを出すには JavaScript をオンにしてね。</p></noscript>
 
-    <details class="help" id="student-help" hidden>
-      <summary>アプリが<ruby>開<rt>ひら</rt></ruby>かない、はりつけられないとき</summary>
-      <p>ブラウザーに「<ruby>開<rt>ひら</rt></ruby>く」と出たら、そのボタンを<ruby>押<rt>お</rt></ruby>してね。</p>
-      <p>アプリが<ruby>開<rt>ひら</rt></ruby>かないときは、Windows で <kbd>Ctrl</kbd> ＋ <kbd>Windows</kbd> ＋ <kbd>Q</kbd> を<ruby>押<rt>お</rt></ruby>してね。</p>
-      <p>コピーできないときは、上のコードを見て、アプリのコードのらんに入れてね。</p>
-      <button type="button" class="button secondary" id="copy-code">コードだけコピー</button>
-      <p>アプリが見つからないときは、<a href="https://apps.microsoft.com/detail/9p7bp5vnwkx5">Microsoft Store でクイック アシストをさがす</a>ことができるよ。Windows のパソコンで<ruby>開<rt>ひら</rt></ruby>いてね。</p>
-    </details>
   </main>
 </body>
 </html>

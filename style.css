@@ -224,7 +224,6 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
 
 .paste-practice { margin-top: 1rem; }
 .paste-practice h2 { font-size: 1.35rem; }
-.paste-practice h2 + p { margin-top: 0.3rem; }
 .practice-keys {
   display: flex;
   justify-content: center;
@@ -284,7 +283,8 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
 }
 .practice-field::placeholder { color: var(--muted); }
 .practice-field:focus { outline: 3px solid var(--blue); outline-offset: 3px; }
-.paste-practice .practice-feedback { margin-top: 0.75rem; font-weight: 700; }
+.paste-practice .practice-feedback { font-weight: 700; }
+.paste-practice .practice-feedback:not(:empty) { margin-top: 0.75rem; }
 .paste-practice[data-step="done"] .practice-feedback { color: #17563d; }
 
 .help {

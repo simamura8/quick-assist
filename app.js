@@ -82,8 +82,6 @@ if (joinPanel) {
   const shareGuideStatus = document.getElementById("share-guide-status");
   const status = document.getElementById("student-status");
   const invalid = document.getElementById("invalid-link");
-  const help = document.getElementById("student-help");
-  const copyButton = document.getElementById("copy-code");
   let latestRequest = 0;
 
   function showCode() {
@@ -98,7 +96,6 @@ if (joinPanel) {
       copyHint.textContent = defaultCopyHint;
     }
     joinPanel.hidden = !code;
-    help.hidden = !code;
     invalid.hidden = Boolean(code);
     status.textContent = "";
   }
@@ -109,7 +106,7 @@ if (joinPanel) {
     if (request !== latestRequest) return;
 
     if (copied) {
-      status.textContent = "コードをコピーしました。";
+      status.textContent = "";
       if (copyHint) {
         copyHint.textContent = "コピーしたよ！";
         codeField.hidden = true;
@@ -125,14 +122,13 @@ if (joinPanel) {
 
     if (openingApp && shareGuideStatus) {
       shareGuideStatus.textContent = copied
-        ? "コードをコピーしたよ。"
+        ? ""
         : `コピーできなかったよ。アプリに ${codeField.value} を入れてね。`;
     }
   }
 
   codeField.addEventListener("click", () => selectText(codeField));
   codeCard?.addEventListener("click", () => copyCode(false));
-  copyButton.addEventListener("click", () => copyCode(false));
   // Start copying during the click. Let the link open the app without awaiting the clipboard.
   share.addEventListener("click", () => {
     copyCode(true);
@@ -149,7 +145,6 @@ const practice = document.getElementById("paste-practice");
 if (practice) {
   const practiceField = document.getElementById("practice-field");
   const practiceFeedback = document.getElementById("practice-feedback");
-  const startMessage = practiceFeedback.textContent;
   const readyMessage = "キーボードの左下にある Ctrl キーをおしてみよう。";
 
   function showPracticeStep(step, message) {
@@ -162,7 +157,7 @@ if (practice) {
     if (practice.dataset.step !== "done") showPracticeStep("ready", readyMessage);
   });
   practiceField.addEventListener("blur", () => {
-    if (practice.dataset.step !== "done") showPracticeStep("ready", startMessage);
+    if (practice.dataset.step !== "done") showPracticeStep("ready", "");
   });
 
   practiceField.addEventListener("keydown", (event) => {
@@ -188,6 +183,6 @@ if (practice) {
 
   window.addEventListener("hashchange", () => {
     practiceField.value = "";
-    showPracticeStep("ready", startMessage);
+    showPracticeStep("ready", "");
   });
 }
