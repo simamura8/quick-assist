@@ -196,38 +196,39 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
 .send-target, .send-callout { --guide-mark: var(--send-mark); }
 .paste-target { top: 37.7%; width: 44.3%; height: 4.3%; }
 .send-target { top: 43.9%; width: 26.8%; height: 5.3%; }
-.guide-number {
-  display: inline-grid;
-  place-items: center;
-  width: 1.3rem;
-  height: 1.3rem;
-  margin-right: 0.25rem;
-  border-radius: 50%;
-  background: var(--guide-mark);
-  color: #19243b;
-  font-size: 0.82rem;
-  font-weight: 750;
-  line-height: 1;
-}
-.guide-target .guide-number {
-  position: absolute;
-  top: 50%;
-  right: 100%;
-  translate: 0 -50%;
-}
-.guide-notes {
-  display: grid;
-  gap: 0.35rem;
-  margin-bottom: 0.55rem;
-}
 .guide-callout {
-  padding: 0.35rem 0.55rem;
-  border: 1px solid var(--guide-mark);
+  position: absolute;
+  padding: 0.2rem 0.4rem;
   border-radius: 0.4rem;
   color: #19243b;
-  background: #fff;
-  font-size: 0.92rem;
+  background: var(--guide-mark);
+  font-size: clamp(0.68rem, 2.8vw, 1rem);
   font-weight: 750;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.guide-callout::after {
+  position: absolute;
+  content: "";
+  background: var(--guide-mark);
+}
+.paste-callout { left: 25%; bottom: calc(62.3% + 17px); }
+.paste-callout kbd { padding: 0 0.15em; }
+.paste-callout::after {
+  top: 100%;
+  left: 16%;
+  width: 14px;
+  height: 20px;
+  clip-path: polygon(36% 0, 64% 0, 64% 55%, 100% 55%, 50% 100%, 0 55%, 36% 55%);
+}
+.send-callout { top: 46.55%; left: calc(54.6% + 11px); translate: 0 -50%; }
+.send-callout::after {
+  top: 50%;
+  right: 100%;
+  width: 13px;
+  height: 13px;
+  translate: 0 -50%;
+  clip-path: polygon(100% 35%, 44% 35%, 44% 0, 0 50%, 44% 100%, 44% 65%, 100% 65%);
 }
 .invalid-panel p { margin-top: 0.4rem; }
 
