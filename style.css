@@ -143,7 +143,13 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
   letter-spacing: 0.15em;
   text-align: center;
 }
-.share-button { min-height: 3.6rem; font-size: 1.12rem; }
+.student rt { font-size: 0.62em; }
+.share-button {
+  min-height: 3.7rem;
+  padding-inline: 0.65rem;
+  font-size: clamp(0.95rem, 4.3vw, 1.22rem);
+}
+.share-button ruby { white-space: nowrap; }
 .action-hint { margin-top: 0.5rem; font-size: 0.94rem; }
 .steps {
   margin: 1.1rem 0 0;
@@ -151,8 +157,57 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
   border-top: 1px solid var(--line);
   text-align: left;
 }
-.steps li + li { margin-top: 0.4rem; }
+.steps li + li { margin-top: 0.95rem; }
 .steps li::marker { color: var(--blue-dark); font-weight: 700; }
+.steps li > p { margin-top: 0.2rem; }
+.guide-figure { max-width: 27rem; margin: 0.75rem 0 0; }
+.guide-figure figcaption {
+  margin-bottom: 0.35rem;
+  color: var(--muted);
+  font-size: 0.87rem;
+  font-weight: 700;
+}
+.guide-image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 330 / 160;
+  border-radius: 0.65rem;
+  background: #2c2c2c;
+  --paste-mark: #ffe38b;
+  --send-mark: #bdebff;
+}
+.guide-image img {
+  position: absolute;
+  /* Show the 330 × 160 input area starting at (95, 195) in the supplied screenshot. */
+  top: -121.875%;
+  left: -28.788%;
+  width: 139.091%;
+  height: auto;
+}
+.guide-target {
+  position: absolute;
+  left: 10%;
+  border: 2px solid;
+  border-radius: 0.28rem;
+}
+.paste-target { top: 39.8%; width: 61.4%; height: 18.1%; border-color: var(--paste-mark); }
+.send-target { top: 66.8%; width: 37%; height: 22.5%; border-color: var(--send-mark); }
+.guide-callout {
+  position: absolute;
+  padding: 0.18rem 0.36rem;
+  border-radius: 0.3rem;
+  color: #19243b;
+  font-size: clamp(0.68rem, 2.7vw, 0.91rem);
+  font-weight: 750;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.guide-callout::after { position: absolute; content: ""; border: 6px solid transparent; }
+.paste-callout { left: 10%; bottom: calc(60.2% + 6px); background: var(--paste-mark); }
+.paste-callout::after { top: 100%; left: 22%; border-top-color: var(--paste-mark); }
+.paste-callout kbd { padding: 0 0.18em; }
+.send-callout { left: calc(47% + 6px); top: 78%; translate: 0 -50%; background: var(--send-mark); }
+.send-callout::after { top: 50%; right: 100%; translate: 0 -50%; border-right-color: var(--send-mark); }
 .invalid-panel p { margin-top: 0.4rem; }
 
 .practice-jump {

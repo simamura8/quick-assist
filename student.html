@@ -4,26 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <title>生徒用 | 授業の画面共有</title>
-  <link rel="stylesheet" href="style.css?v=real-paste">
-  <script defer src="app.js?v=real-paste"></script>
+  <title>子どものページ | じゅぎょうの がめんきょうゆう</title>
+  <link rel="stylesheet" href="style.css?v=picture-guide">
+  <script defer src="app.js?v=picture-guide"></script>
 </head>
 <body class="student">
   <header class="masthead">
     <div class="container masthead-inner">
       <span class="screen-icon" aria-hidden="true"></span>
-      <span>授業の画面共有</span>
+      <span><ruby>授業<rt>じゅぎょう</rt></ruby>の<ruby>画面<rt>がめん</rt></ruby><ruby>共有<rt>きょうゆう</rt></ruby></span>
     </div>
   </header>
 
   <main class="container">
     <div class="intro">
-      <p class="audience">生徒用</p>
-      <h1>先生に画面を見せる</h1>
+      <p class="audience">子どものページ</p>
+      <h1>先生に<ruby>画面<rt>がめん</rt></ruby>を見せる</h1>
     </div>
 
     <div id="join-panel" hidden>
-      <section class="panel student-panel" aria-label="画面共有の準備">
+      <section class="panel student-panel" aria-label="がめんを見せる じゅんび">
         <button class="code-card" id="code-card-copy" type="button"
                 aria-label="先生からのコードをコピー" aria-describedby="student-code-display">
           <span class="code-card-label">先生からのコード</span>
@@ -31,37 +31,56 @@
           <span class="code-copy-hint" id="code-copy-hint">クリックでコピー</span>
         </button>
         <input id="student-code" class="link-field code-fallback" type="text" readonly spellcheck="false"
-               aria-label="手動でコピーするコード" dir="ltr" hidden>
+               aria-label="じぶんでコピーするコード" dir="ltr" hidden>
 
-        <a class="button primary share-button" id="share-screen" href="ms-quick-assist://">先生に画面を共有する</a>
-        <p class="action-hint">コードをコピーして、クイック アシストを開きます。</p>
+        <a class="button primary share-button" id="share-screen" href="ms-quick-assist://"
+           aria-label="せんせいに がめんを きょうゆうする">
+          <span aria-hidden="true">⭐</span>
+          <ruby>先生に画面を共有する<rt>せんせいに がめんを きょうゆうする</rt></ruby>
+          <span aria-hidden="true">⭐</span>
+        </a>
+        <p class="action-hint">コードをコピーして、クイック アシストを<ruby>開<rt>ひら</rt></ruby>くよ。</p>
         <p class="status" id="student-status" role="status"></p>
 
         <ol class="steps">
-          <li>ブラウザーに確認が出たら、<strong>「開く」</strong>を押します。</li>
-          <li>アプリのコード欄で <kbd>Ctrl</kbd> を押したまま <kbd>V</kbd> を1回押し、<strong>「送信」</strong>を押します。</li>
-          <li>授業の先生だとわかったら、<strong>「許可」</strong>を押します。</li>
+          <li><strong>上の青い「先生に<ruby>画面<rt>がめん</rt></ruby>を<ruby>共有<rt>きょうゆう</rt></ruby>する」ボタンを<ruby>押<rt>お</rt></ruby>す。</strong></li>
+          <li>
+            <strong>コードのらんに<ruby>貼<rt>は</rt></ruby>り<ruby>付<rt>つ</rt></ruby>ける。</strong>
+            <p><kbd>Ctrl</kbd> を<ruby>押<rt>お</rt></ruby>したまま、<kbd>V</kbd> を1かい<ruby>押<rt>お</rt></ruby>すと、コードが入るよ。</p>
+            <figure class="guide-figure">
+              <figcaption>クイック アシストの<ruby>画面<rt>がめん</rt></ruby></figcaption>
+              <div class="guide-image">
+                <img src="quick-assist-guide.png" width="459" height="687" alt="">
+                <span class="guide-target paste-target" aria-hidden="true"></span>
+                <span class="guide-target send-target" aria-hidden="true"></span>
+                <span class="guide-callout paste-callout" aria-hidden="true">ここに <kbd>Ctrl</kbd> ＋ <kbd>V</kbd> で<ruby>貼<rt>は</rt></ruby>り<ruby>付<rt>つ</rt></ruby>け</span>
+                <span class="guide-callout send-callout" aria-hidden="true"><ruby>送信<rt>そうしん</rt></ruby>を<ruby>押<rt>お</rt></ruby>す</span>
+              </div>
+            </figure>
+          </li>
+          <li><strong>コードが入ったら「<ruby>送信<rt>そうしん</rt></ruby>」ボタンを<ruby>押<rt>お</rt></ruby>す。</strong></li>
+          <li><strong><ruby>授業<rt>じゅぎょう</rt></ruby>の先生だとわかったら「<ruby>許可<rt>きょか</rt></ruby>」を<ruby>押<rt>お</rt></ruby>す。</strong></li>
         </ol>
         <button class="practice-jump" id="practice-jump" type="button">先にれんしゅうする <span aria-hidden="true">↓</span></button>
       </section>
 
       <section class="panel paste-practice" id="paste-practice" aria-labelledby="practice-title">
         <h2 id="practice-title">はりつけの れんしゅう</h2>
-        <p id="practice-instructions">上のコードをクリックしてコピーしよう。つぎに、下のれんしゅう欄をクリックして <strong>Ctrl</strong> を押したまま <strong>V</strong> を押そう。</p>
+        <p id="practice-instructions">上のコードをクリックしてコピーしよう。つぎに、下のれんしゅうらんをクリック。<strong>Ctrl</strong> を<ruby>押<rt>お</rt></ruby>したまま <strong>V</strong> を<ruby>押<rt>お</rt></ruby>そう。</p>
 
         <div class="practice-keys" aria-hidden="true">
           <div class="practice-key-step">
             <kbd class="practice-ctrl">Ctrl</kbd>
-            <span>押したまま</span>
+            <span><ruby>押<rt>お</rt></ruby>したまま</span>
           </div>
           <span class="practice-plus">＋</span>
           <div class="practice-key-step">
             <kbd class="practice-v">V</kbd>
-            <span>1回押す</span>
+            <span>1かい<ruby>押<rt>お</rt></ruby>す</span>
           </div>
         </div>
 
-        <label for="practice-field">れんしゅう欄</label>
+        <label for="practice-field">れんしゅうらん</label>
         <textarea class="practice-field" id="practice-field" rows="2" autocomplete="off" spellcheck="false"
                   placeholder="ここに はりつけてみよう" aria-describedby="practice-instructions"></textarea>
         <p class="practice-feedback" id="practice-feedback" role="status">ここをクリックして、れんしゅうをはじめよう。</p>
@@ -70,17 +89,18 @@
 
     <section class="panel invalid-panel" id="invalid-link" hidden>
       <h2>コードが見つかりません</h2>
-      <p>先生に新しいリンクを送ってもらってください。</p>
+      <p>先生に、もう一どリンクをもらってね。</p>
     </section>
 
-    <noscript><p class="panel">コードを表示するにはJavaScriptを有効にしてください。</p></noscript>
+    <noscript><p class="panel">コードを出すには JavaScript をオンにしてね。</p></noscript>
 
     <details class="help" id="student-help" hidden>
-      <summary>開けない・貼りつけられないとき</summary>
-      <p>アプリが開かないときは、Windowsで <kbd>Ctrl</kbd> ＋ <kbd>Windows</kbd> ＋ <kbd>Q</kbd> を押します。</p>
-      <p>コピーできないときは、画面に出ているコードをアプリに直接入力できます。</p>
+      <summary>アプリが<ruby>開<rt>ひら</rt></ruby>かない、はりつけられないとき</summary>
+      <p>ブラウザーに「<ruby>開<rt>ひら</rt></ruby>く」と出たら、そのボタンを<ruby>押<rt>お</rt></ruby>してね。</p>
+      <p>アプリが<ruby>開<rt>ひら</rt></ruby>かないときは、Windows で <kbd>Ctrl</kbd> ＋ <kbd>Windows</kbd> ＋ <kbd>Q</kbd> を<ruby>押<rt>お</rt></ruby>してね。</p>
+      <p>コピーできないときは、上のコードを見て、アプリのコードのらんに入れてね。</p>
       <button type="button" class="button secondary" id="copy-code">コードだけコピー</button>
-      <p>アプリが見つからないときは、<a href="https://apps.microsoft.com/detail/9p7bp5vnwkx5">Microsoft Storeでクイック アシストを入手</a>できます。Windowsのパソコンで開いてください。</p>
+      <p>アプリが見つからないときは、<a href="https://apps.microsoft.com/detail/9p7bp5vnwkx5">Microsoft Store でクイック アシストをさがす</a>ことができるよ。Windows のパソコンで<ruby>開<rt>ひら</rt></ruby>いてね。</p>
     </details>
   </main>
 </body>

@@ -112,9 +112,9 @@ if (joinPanel) {
         codeField.hidden = true;
       }
     } else if (openingApp) {
-      status.textContent = "コピーできませんでした。上のコードをアプリに入力してください。";
+      status.textContent = "コピーできなかったよ。アプリのコードのらんに、上のコードを入れてね。";
     } else {
-      status.textContent = "コードを選択しました。Ctrl ＋ C でコピーしてください。";
+      status.textContent = "コードをえらんだよ。Ctrl ＋ C でコピーしてね。";
       if (copyHint) copyHint.textContent = defaultCopyHint;
       codeField.hidden = false;
       selectText(codeField);
@@ -135,7 +135,7 @@ if (practice) {
   const practiceField = document.getElementById("practice-field");
   const practiceFeedback = document.getElementById("practice-feedback");
   const startMessage = practiceFeedback.textContent;
-  const readyMessage = "キーボードの左下にある Ctrl キーを押してみよう。";
+  const readyMessage = "キーボードの左下にある Ctrl キーをおしてみよう。";
 
   function showPracticeStep(step, message) {
     practice.dataset.step = step;
@@ -153,21 +153,21 @@ if (practice) {
   practiceField.addEventListener("keydown", (event) => {
     const isV = event.code === "KeyV" || event.key.toLowerCase() === "v";
     if (event.key === "Control") {
-      showPracticeStep("ctrl", "Ctrl、押せてるよ！ そのまま V を押してみよう。");
+      showPracticeStep("ctrl", "Ctrl、おせてるよ！ そのまま V をおしてみよう。");
     } else if (isV && !event.ctrlKey && !event.metaKey && !event.altKey) {
-      showPracticeStep("ready", "V は押せたよ。今度は Ctrl を押したまま V を押そう。");
+      showPracticeStep("ready", "V はおせたよ。つぎは Ctrl をおしたまま V をおそう。");
     }
   });
 
   practiceField.addEventListener("keyup", (event) => {
     if (event.key === "Control" && !event.ctrlKey && practice.dataset.step === "ctrl") {
-      showPracticeStep("ready", "もう一度 Ctrl を押して、そのまま V を押してみよう。");
+      showPracticeStep("ready", "もう一ど Ctrl をおして、そのまま V をおしてみよう。");
     }
   });
 
   practiceField.addEventListener("input", (event) => {
     if (event.inputType === "insertFromPaste") {
-      showPracticeStep("done", "バッチリ！ れんしゅう成功！ 何回でもはりつけられるよ。");
+      showPracticeStep("done", "バッチリ！ れんしゅう せいこう！ なんかいでも はりつけられるよ。");
     }
   });
 
