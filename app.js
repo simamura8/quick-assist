@@ -83,9 +83,11 @@ if (joinPanel) {
   const status = document.getElementById("student-status");
   const invalid = document.getElementById("invalid-link");
   let latestRequest = 0;
+  let copyHintTimer;
 
   function showCode() {
     latestRequest += 1;
+    clearTimeout(copyHintTimer);
     if (shareGuide?.open) shareGuide.close();
     const match = /^#code=([A-Za-z0-9]{6})$/.exec(window.location.hash);
     const code = match ? match[1].toUpperCase() : "";
@@ -105,17 +107,21 @@ if (joinPanel) {
     const copied = await copyText(codeField.value);
     if (request !== latestRequest) return;
 
+    clearTimeout(copyHintTimer);
+    if (copyHint) {
+      copyHint.textContent = copied ? "コピーしたよ！" : defaultCopyHint;
+      if (copied) {
+        copyHintTimer = setTimeout(() => { copyHint.textContent = defaultCopyHint; }, 3000);
+      }
+    }
+
     if (copied) {
       status.textContent = "";
-      if (copyHint) {
-        copyHint.textContent = "コピーしたよ！";
-        codeField.hidden = true;
-      }
+      if (copyHint) codeField.hidden = true;
     } else if (openingApp) {
       status.textContent = "コピーできなかったよ。アプリのコードのらんに、上のコードを入れてね。";
     } else {
       status.textContent = "コードをえらんだよ。Ctrl ＋ C でコピーしてね。";
-      if (copyHint) copyHint.textContent = defaultCopyHint;
       codeField.hidden = false;
       selectText(codeField);
     }
