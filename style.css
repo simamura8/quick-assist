@@ -271,7 +271,6 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
   clip-path: polygon(100% 35%, 45% 35%, 45% 0, 0 50%, 45% 100%, 45% 65%, 100% 65%);
 }
 .share-guide .status { color: var(--blue-dark); font-weight: 650; }
-.guide-consent-note { margin-top: 0.6rem; }
 .invalid-panel p { margin-top: 0.4rem; }
 
 .paste-practice { margin-top: 1rem; }
