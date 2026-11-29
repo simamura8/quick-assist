@@ -160,8 +160,18 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
 .steps li + li { margin-top: 0.95rem; }
 .steps li::marker { color: var(--blue-dark); font-weight: 700; }
 .steps li > p { margin-top: 0.2rem; }
-.guide-figure { max-width: 27rem; margin: 0.75rem 0 0; }
+.guide-figure {
+  max-width: 459px;
+  margin: 0.75rem 0 0;
+  --paste-mark: #ffe38b;
+  --send-mark: #bdebff;
+}
 .guide-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
   margin-bottom: 0.35rem;
   color: var(--muted);
   font-size: 0.87rem;
@@ -169,45 +179,56 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
 }
 .guide-image {
   position: relative;
-  overflow: hidden;
-  aspect-ratio: 330 / 160;
-  border-radius: 0.65rem;
-  background: #2c2c2c;
-  --paste-mark: #ffe38b;
-  --send-mark: #bdebff;
 }
 .guide-image img {
-  position: absolute;
-  /* Show the 330 × 160 input area starting at (95, 195) in the supplied screenshot. */
-  top: -121.875%;
-  left: -28.788%;
-  width: 139.091%;
+  display: block;
+  width: 100%;
   height: auto;
+  border-radius: 0.65rem;
 }
 .guide-target {
   position: absolute;
-  left: 10%;
-  border: 2px solid;
+  left: 27.8%;
+  border: 2px solid var(--guide-mark);
   border-radius: 0.28rem;
 }
-.paste-target { top: 39.8%; width: 61.4%; height: 18.1%; border-color: var(--paste-mark); }
-.send-target { top: 66.8%; width: 37%; height: 22.5%; border-color: var(--send-mark); }
-.guide-callout {
-  position: absolute;
-  padding: 0.18rem 0.36rem;
-  border-radius: 0.3rem;
+.paste-target, .paste-callout { --guide-mark: var(--paste-mark); }
+.send-target, .send-callout { --guide-mark: var(--send-mark); }
+.paste-target { top: 37.7%; width: 44.3%; height: 4.3%; }
+.send-target { top: 43.9%; width: 26.8%; height: 5.3%; }
+.guide-number {
+  display: inline-grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-right: 0.25rem;
+  border-radius: 50%;
+  background: var(--guide-mark);
   color: #19243b;
-  font-size: clamp(0.68rem, 2.7vw, 0.91rem);
+  font-size: 0.82rem;
   font-weight: 750;
-  line-height: 1.35;
-  white-space: nowrap;
+  line-height: 1;
 }
-.guide-callout::after { position: absolute; content: ""; border: 6px solid transparent; }
-.paste-callout { left: 10%; bottom: calc(60.2% + 6px); background: var(--paste-mark); }
-.paste-callout::after { top: 100%; left: 22%; border-top-color: var(--paste-mark); }
-.paste-callout kbd { padding: 0 0.18em; }
-.send-callout { left: calc(47% + 6px); top: 78%; translate: 0 -50%; background: var(--send-mark); }
-.send-callout::after { top: 50%; right: 100%; translate: 0 -50%; border-right-color: var(--send-mark); }
+.guide-target .guide-number {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  translate: 0 -50%;
+}
+.guide-notes {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.55rem;
+}
+.guide-callout {
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--guide-mark);
+  border-radius: 0.4rem;
+  color: #19243b;
+  background: #fff;
+  font-size: 0.92rem;
+  font-weight: 750;
+}
 .invalid-panel p { margin-top: 0.4rem; }
 
 .practice-jump {
