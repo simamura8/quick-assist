@@ -167,7 +167,7 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
 }
 .share-guide::backdrop { background: #12213d80; }
 .guide-figure { margin: 0; }
-.guide-figure figcaption, .practice-reference figcaption {
+.guide-figure figcaption {
   margin-bottom: 0.5rem;
   color: var(--muted);
   font-size: 0.87rem;
