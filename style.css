@@ -151,10 +151,9 @@ button.code-card:hover { background: #e1e9ff; border-color: #ccd8fb; }
 .student rt { font-size: 0.62em; }
 .share-button {
   min-height: 3.7rem;
-  padding-inline: 0.65rem;
-  font-size: clamp(0.95rem, 4.3vw, 1.22rem);
+  padding-inline: 0.5rem;
+  font-size: clamp(0.875rem, 4.3vw, 1.22rem);
 }
-.share-button ruby { white-space: nowrap; }
 .steps {
   margin: 1.1rem 0 0;
   padding: 1rem 0 0 1.5rem;
